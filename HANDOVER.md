@@ -70,7 +70,7 @@
 - `bin\publish\CsvToJson.exe` 是构建产物（不纳入版本控制）；`build.ps1` 可以重新生成。
 - 仓库不附带 `format.json`；首次启动是“尚未配置输出格式”状态。
 - 文档截图是真实 Windows 窗口（本机缩放 150%，1920×1290）。
-- 远端 `origin` = https://github.com/FrozenLake07/csv-to-json-converter ，`main` 已推送（该仓库使用 SHA-256 对象格式）；`v3.0.0` tag 尚未创建。
+- 远端 `origin` = https://github.com/FrozenLake07/csv-to-json-converter ，`main` 已推送（该仓库使用 SHA-256 对象格式）；`v3.0.0` tag / GitHub Release 已发布，Release 附件含 `CsvToJson.exe`（框架依赖）和 `CsvToJson-self-contained.exe`（自包含）。
 - 版本仍是 3.0.0.0；界面上的版本号来自 `AppInfo.Version`（取程序集 Major.Minor），所以改 csproj 会一起变。
 
 ## 关键行为（改代码时注意）
@@ -226,4 +226,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run-tests.ps1
 1. 在普通 Windows 桌面双击 `bin\publish\CsvToJson.exe`，确认默认 WebView2 profile 路径和窗口标题栏交互（拖动/最大化/关闭）。
 2. 决定是否把版本升到 4.0（界面版本号会自动跟着程序集走）。
 3. 可选打磨：Windows 11 圆角、深色配色、代码签名（减少 SmartScreen 提示）、表格视图虚拟滚动。
-4. 版本发布：可创建 `v3.0.0` 或新版本 tag。当前 Actions 只上传框架依赖产物；面向普通用户时可补充自包含版本或写清 .NET 10 Runtime + WebView2 Runtime 要求。
+4. 后续版本发布：可创建新的 tag / Release。GitHub Actions 上传的是框架依赖产物；发版时同步更新 Release 附件与版本说明。

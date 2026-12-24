@@ -4,6 +4,8 @@
 
 [English](#english) | [简体中文](#zh-cn)
 
+**Download:** [Latest release](https://github.com/FrozenLake07/csv-to-json-converter/releases/latest) — use `CsvToJson.exe` with the .NET 10 Runtime, or the standalone `CsvToJson-self-contained.exe` (no .NET installation needed).
+
 A Windows desktop tool (.NET 10 / WPF + WebView2) that converts CSV to JSON, with **field mappings, types, and validation rules configured right in the UI**. Everything runs locally — no network access, no data uploads.
 
 Double-click `CsvToJson.exe` to open the app's own window; close the window to exit. The interface is a web page embedded in the executable and displayed by the system WebView2 component, so no separate front-end runtime is required.
@@ -244,6 +246,8 @@ The WPF window shell (`MainWindow` + WebView2) has also been started on Windows:
 # CSV → JSON 转换器
 
 [English](#english) | [简体中文](#zh-cn)
+
+**下载：**[最新 Release](https://github.com/FrozenLake07/csv-to-json-converter/releases/latest) —— `CsvToJson.exe` 需要 .NET 10 Runtime；`CsvToJson-self-contained.exe` 是无需安装 .NET 的自包含版本。
 
 一个 Windows 桌面工具（.NET 10 / WPF）：把 CSV 转成 JSON，**字段映射、类型和校验规则都在界面里自行配置**。全部处理都在本机完成，不联网、不上传数据。
 
