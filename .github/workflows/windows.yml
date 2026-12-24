@@ -1,0 +1,31 @@
+name: Windows build and tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build application
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File ./build.ps1
+
+      - name: Run tests
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File ./run-tests.ps1
+
+      - name: Upload application artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: csv-to-json-win-x64
+          path: bin/publish/CsvToJson.exe

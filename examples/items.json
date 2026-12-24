@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "key": "apple",
+    "type": "Food",
+    "maxStacksize": 64,
+    "maxDurability": 0,
+    "tags": ["fruit", "food"],
+    "heal": 4,
+    "damage": 0
+  },
+  {
+    "id": 2,
+    "key": "iron_pickaxe",
+    "type": "Tool",
+    "maxStacksize": 1,
+    "maxDurability": 250,
+    "tags": ["tool", "pickaxe"],
+    "heal": 0,
+    "damage": 3
+  },
+  {
+    "id": 3,
+    "key": "stone",
+    "type": "Block",
+    "maxStacksize": 64,
+    "maxDurability": 0,
+    "tags": ["建筑", "石头"],
+    "heal": 0,
+    "damage": 0
+  },
+  {
+    "id": 4,
+    "key": "stick",
+    "type": "Material",
+    "maxStacksize": 64,
+    "maxDurability": 0,
+    "tags": [],
+    "heal": 0,
+    "damage": 1
+  }
+]

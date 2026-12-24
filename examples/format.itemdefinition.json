@@ -1,0 +1,77 @@
+{
+  "Version": 1,
+  "Fields": [
+    {
+      "Source": "id",
+      "Target": "id",
+      "Type": "int",
+      "Required": true,
+      "Unique": true,
+      "HasMinimum": false,
+      "Minimum": 0
+    },
+    {
+      "Source": "key",
+      "Target": "key",
+      "Type": "string",
+      "Required": true,
+      "Unique": true,
+      "HasMinimum": false,
+      "Minimum": 0
+    },
+    {
+      "Source": "type",
+      "Target": "type",
+      "Type": "string",
+      "Required": true,
+      "Unique": false,
+      "HasMinimum": false,
+      "Minimum": 0
+    },
+    {
+      "Source": "maxStacksize",
+      "Target": "maxStacksize",
+      "Type": "int",
+      "Required": false,
+      "Unique": false,
+      "HasMinimum": true,
+      "Minimum": 1
+    },
+    {
+      "Source": "maxDurability",
+      "Target": "maxDurability",
+      "Type": "int",
+      "Required": false,
+      "Unique": false,
+      "HasMinimum": true,
+      "Minimum": 0
+    },
+    {
+      "Source": "tags",
+      "Target": "tags",
+      "Type": "string[]",
+      "Required": false,
+      "Unique": false,
+      "HasMinimum": false,
+      "Minimum": 0
+    },
+    {
+      "Source": "heal",
+      "Target": "heal",
+      "Type": "int",
+      "Required": false,
+      "Unique": false,
+      "HasMinimum": false,
+      "Minimum": 0
+    },
+    {
+      "Source": "damage",
+      "Target": "damage",
+      "Type": "int",
+      "Required": false,
+      "Unique": false,
+      "HasMinimum": false,
+      "Minimum": 0
+    }
+  ]
+}

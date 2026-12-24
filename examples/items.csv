@@ -1,0 +1,5 @@
+名字,id,key,type,maxStacksize,maxDurability,tags,heal,damage
+苹果,1,apple,Food,64,0,fruit|food,4,0
+铁镐,2,iron_pickaxe,Tool,1,250,tool|pickaxe|tool,0,3
+石头,3,stone,Block,64,0,"建筑 | 石头",0,0
+木棍,4,stick,Material,64,0,,0,1

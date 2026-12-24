@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>ConverterTests</AssemblyName>
+    <RootNamespace>CsvJsonGuiTests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="ConverterTests.cs" />
+    <Compile Include="HostTests.cs" />
+    <Compile Include="..\CsvConverter.cs" Link="CsvConverter.cs" />
+    <Compile Include="..\FormatDefinition.cs" Link="FormatDefinition.cs" />
+    <Compile Include="..\FormatDefinitionStore.cs" Link="FormatDefinitionStore.cs" />
+    <Compile Include="..\AppSession.cs" Link="AppSession.cs" />
+    <Compile Include="..\FileSystemService.cs" Link="FileSystemService.cs" />
+    <Compile Include="..\HostOptions.cs" Link="HostOptions.cs" />
+    <Compile Include="..\LocalServer.cs" Link="LocalServer.cs" />
+    <None Include="..\examples\format.itemdefinition.json" Link="format.itemdefinition.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\examples\items.csv" Link="items.csv" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\examples\items.json" Link="items.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 与主项目相同的资源名，顺便验证 LocalServer 请求的名字没有写错。 -->
+    <EmbeddedResource Include="..\ui\index.html" LogicalName="ui.index.html" />
+    <EmbeddedResource Include="..\ui\app.css" LogicalName="ui.app.css" />
+    <EmbeddedResource Include="..\ui\app.js" LogicalName="ui.app.js" />
+    <EmbeddedResource Include="..\assets\app.png" LogicalName="assets.app.png" />
+  </ItemGroup>
+</Project>

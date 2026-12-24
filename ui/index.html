@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV → JSON 转换器</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="masthead">
+    <div class="plate">
+      <span class="plate-mark" aria-hidden="true"></span>
+      <span class="plate-title">CSV → JSON</span>
+      <span class="plate-sub">转换器</span>
+      <span class="plate-version" id="versionLabel"></span>
+    </div>
+
+    <form class="pathbar" id="pathForm" autocomplete="off">
+      <label class="pathbar-label" for="pathInput">CSV</label>
+      <input class="field pathbar-input" id="pathInput" type="text" spellcheck="false"
+             placeholder="把 CSV 拖进窗口，或在这里输入完整路径后回车">
+      <button class="btn" type="submit" id="openPathButton">打开</button>
+      <button class="btn" type="button" id="browseButton">浏览…</button>
+    </form>
+
+    <div class="options">
+      <label class="option">
+        <span>编码</span>
+        <select class="field" id="encodingSelect"></select>
+      </label>
+      <label class="option">
+        <span>数组分隔符</span>
+        <select class="field field-narrow" id="separatorSelect"></select>
+      </label>
+    </div>
+
+    <button class="btn btn-primary" type="button" id="exportButton" disabled>导出 JSON</button>
+  </header>
+
+  <div class="notice" id="notice" hidden>
+    <span class="notice-text" id="noticeText"></span>
+    <button class="btn btn-quiet btn-tiny" type="button" id="noticeDismiss">知道了</button>
+  </div>
+
+  <main class="workbench" id="workbench">
+    <section class="pane pane-map" aria-labelledby="mapTitle">
+      <header class="pane-head">
+        <h2 id="mapTitle">字段映射</h2>
+        <span class="pane-count" id="mapCount"></span>
+        <span class="dirty" id="dirtyFlag" hidden>未保存</span>
+        <div class="pane-tools">
+          <button class="btn btn-quiet btn-tiny" type="button" id="addFieldButton">添加字段</button>
+          <button class="btn btn-quiet btn-tiny" type="button" id="importFormatButton">导入格式…</button>
+          <button class="btn btn-quiet btn-tiny" type="button" id="exportFormatButton">导出格式…</button>
+        </div>
+      </header>
+
+      <div class="map-scroll" id="mapScroll">
+        <div class="map" id="map"></div>
+      </div>
+
+      <div class="problems" id="problems" hidden></div>
+
+      <footer class="pane-foot">
+        <div class="columns" id="columns"></div>
+        <button class="btn" type="button" id="revertButton" disabled>放弃修改</button>
+        <button class="btn btn-primary" type="button" id="saveFormatButton" disabled>保存格式</button>
+      </footer>
+    </section>
+
+    <div class="splitter" id="splitter" role="separator" aria-orientation="vertical"
+         aria-label="调整左右两栏的宽度" tabindex="0"></div>
+
+    <section class="pane pane-out" aria-label="转换结果">
+      <header class="pane-head">
+        <div class="tabs" role="tablist">
+          <button class="tab" type="button" role="tab" id="tabJson" aria-selected="true">JSON</button>
+          <button class="tab" type="button" role="tab" id="tabTable" aria-selected="false">表格</button>
+        </div>
+        <div class="pane-tools">
+          <button class="btn btn-quiet btn-tiny" type="button" id="copyButton" disabled>复制 JSON</button>
+        </div>
+      </header>
+      <div class="out" id="out" role="tabpanel" aria-labelledby="tabJson"></div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span class="status-cell" id="statusState">
+      <span class="status-mark" id="statusMark"></span>
+      <span id="statusText">就绪</span>
+    </span>
+    <span class="status-cell" id="statusRows" hidden></span>
+    <span class="status-cell" id="statusFields" hidden></span>
+    <span class="status-cell" id="statusIgnored" hidden></span>
+    <span class="status-cell" id="statusEncoding" hidden></span>
+    <span class="status-cell" id="statusTemp" hidden>拖入的临时副本</span>
+    <span class="status-cell" id="statusOutput" hidden>
+      <span id="statusOutputText"></span>
+      <button class="btn btn-quiet btn-tiny" type="button" id="openOutputButton">打开位置</button>
+    </span>
+    <span class="status-spacer"></span>
+    <span class="status-cell status-hint"><kbd>Ctrl</kbd><kbd>O</kbd>打开</span>
+    <span class="status-cell status-hint"><kbd>Ctrl</kbd><kbd>S</kbd>导出</span>
+    <span class="status-cell">
+      <span id="statusService">本机服务</span>
+      <button class="btn btn-quiet btn-tiny" type="button" id="quitButton">退出</button>
+    </span>
+  </footer>
+</div>
+
+<div class="drop" id="drop" hidden>
+  <div class="drop-frame">松开，载入这个 CSV</div>
+</div>
+
+<div class="modal" id="picker" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <header class="modal-head">
+      <h2 id="pickerTitle">打开 CSV</h2>
+      <button class="btn btn-quiet btn-tiny modal-close" type="button" id="pickerClose">关闭</button>
+    </header>
+
+    <div class="picker-bar">
+      <button class="btn" type="button" id="pickerUp">上级</button>
+      <input class="field picker-path" id="pickerPath" type="text" spellcheck="false" aria-label="当前文件夹">
+      <label class="check-line">
+        <input type="checkbox" class="check" id="pickerAll">
+        <span>所有文件</span>
+      </label>
+    </div>
+
+    <div class="picker-places" id="pickerPlaces"></div>
+
+    <div class="picker-list" id="pickerList" role="listbox" aria-label="文件列表" tabindex="0"></div>
+
+    <div class="picker-foot">
+      <input class="field picker-name-field" id="pickerName" type="text" spellcheck="false" aria-label="文件名">
+      <span class="picker-hint" id="pickerHint"></span>
+      <button class="btn" type="button" id="pickerCancel">取消</button>
+      <button class="btn btn-primary" type="button" id="pickerOk">打开</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

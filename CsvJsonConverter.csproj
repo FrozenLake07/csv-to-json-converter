@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>CsvToJson</AssemblyName>
+    <RootNamespace>CsvJsonGui</RootNamespace>
+    <ApplicationIcon>assets/app.ico</ApplicationIcon>
+    <Version>3.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AssemblyVersion>3.0.0.0</AssemblyVersion>
+    <FileVersion>3.0.0.0</FileVersion>
+    <Product>CSV → JSON 转换器</Product>
+    <AssemblyTitle>CSV → JSON 转换器</AssemblyTitle>
+    <Description>可配置字段映射、类型和校验规则的 CSV 转 JSON 桌面工具</Description>
+    <SatelliteResourceLanguages>en-US</SatelliteResourceLanguages>
+    <!-- 不要把 nuget 包的 XML 文档复制到发布目录。 -->
+    <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
+    <!-- 允许在非 Windows 机器上做编译检查（例如 CI）；在 Windows 上无影响。 -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="assets/app.ico" />
+    <EmbeddedResource Include="ui/index.html" LogicalName="ui.index.html" />
+    <EmbeddedResource Include="ui/app.css" LogicalName="ui.app.css" />
+    <EmbeddedResource Include="ui/app.js" LogicalName="ui.app.js" />
+    <EmbeddedResource Include="assets/app.png" LogicalName="assets.app.png" />
+    <Compile Remove="tests/**" />
+    <None Remove="tests/**" />
+  </ItemGroup>
+</Project>
