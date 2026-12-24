@@ -9,7 +9,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        # This repository uses SHA-256 object format; checkout v7+ initializes the workspace accordingly.
+        uses: actions/checkout@v7
 
       - name: Set up .NET 10 SDK
         uses: actions/setup-dotnet@v4
