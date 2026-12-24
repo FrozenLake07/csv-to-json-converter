@@ -8,6 +8,8 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AssemblyName>ConverterTests</AssemblyName>
     <RootNamespace>CsvJsonGuiTests</RootNamespace>
+    <!-- The SDK's implicit SourceLink expects a 40-char SHA-1; this repo uses SHA-256 object format. -->
+    <EnableSourceLink>false</EnableSourceLink>
   </PropertyGroup>
 
   <ItemGroup>

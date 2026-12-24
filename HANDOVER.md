@@ -221,6 +221,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run-tests.ps1
 - 单文件 exe 的自解包需要可写的 `TEMP`；受限环境可把 `DOTNET_BUNDLE_EXTRACT_BASE_DIR` 指到可写目录。
 - 协议层改过之后要同时跑 `run-tests.ps1` 的宿主测试（带令牌、上传、长连接、自动退出）和真实窗口冒烟。
 - 仓库使用 **SHA-256** 对象格式：GitHub Actions 必须用 `actions/checkout@v7` 或更新版本（v4 会先把工作区初始化为 SHA-1，再按 64 位提交号 fetch，报 `couldn't find remote ref <sha>`）。本地也要用支持 SHA-256 的 Git（这里是 2.55+）。
+- SHA-256 仓库还会触发 .NET SDK 隐式 SourceLink 的 40 位 SHA-1 校验（`SourceRoot.RevisionId ... is not a valid commit hash`）；两个 csproj 因此都设置了 `<EnableSourceLink>false</EnableSourceLink>`，不要删。
 
 ## 建议的下一步
 
